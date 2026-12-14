@@ -51,6 +51,10 @@ def verdict(line: str) -> list[str]:
         problems.append("evidence first, resignation last")
     if line.count("%") != 2:
         problems.append("exactly two percentages: 3 and 12")
+    if not line.endswith("."):
+        problems.append("end with a full stop; notice served")
+    if " — " not in line:
+        problems.append("the dash separates evidence from resignation")
     return problems
 
 
